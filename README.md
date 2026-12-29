@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/cover.jpg" width="100%" alt="VOZO — Offline, together. A Bluetooth mesh messenger for Android.">
+  <img src="docs/images/cover.gif" width="100%" alt="VOZO — Offline, together. A Bluetooth mesh messenger for Android.">
 </p>
 
 <p align="center">
@@ -22,6 +22,8 @@
 </p>
 
 ## Try it with a friend
+
+<img src="docs/images/features.gif" width="100%" alt="Typing dots, a pair of photos, a voice waveform and a ringing handset illustrate the four ways to connect.">
 
 1. Open the same VOZO build on two phones. Airplane mode works: turn **Bluetooth** back on.
 2. Enter the name you want people to see and allow **Nearby devices**. Android 10 and 11 also require location access and location services for scanning.
@@ -104,7 +106,9 @@ The earlier [phone-to-desktop prototype](legacy/phase-05/) and [development snap
 
 For Bluetooth issues, include phone models, Android versions, app versions, whether the screen was locked, and the last delivery status you saw. Please omit private conversations and VOZO IDs. [Open an issue →](https://github.com/ananvaypandey/VOZO/issues/new)
 
-The illustrations use the bundled [Nunito](Nunito-LICENSE.txt) and [Caveat](Caveat-LICENSE.txt) fonts. Run `python docs/illustrate.py` with Pillow 13 to rebuild the README graphics.
+The illustrations use the bundled [Nunito](Nunito-LICENSE.txt) and [Caveat](Caveat-LICENSE.txt) fonts. With Pillow 13 installed, run `python docs/illustrate.py` followed by `python docs/motion.py` to rebuild the README graphics.
+
+<img src="docs/images/flight.gif" width="100%" alt="See you nearby! A paper plane follows a dotted trail.">
 
 <p align="center">
   <img src="docs/images/icon.png" width="72" alt="VOZO paper plane icon"><br>

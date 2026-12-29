@@ -42,7 +42,7 @@ def tape(im, x, y, angle):
     paste(im, strip, x, y, angle)
 
 
-def cover():
+def cover(phase=0):
     im = paper(1600, 650)
     d = ImageDraw.Draw(im)
     for i, (letter, angle, color) in enumerate(zip("VOZO", (8, -5, 6, -8), (blue, yellow, coral, mint))):
@@ -51,9 +51,17 @@ def cover():
         t.rounded_rectangle((12, 17, 158, 190), 17, ink)
         t.rounded_rectangle((6, 7, 152, 180), 17, color, ink, 5)
         t.text((79, 98), letter, "white" if i == 0 else ink, font(147, weight=1000), anchor="mm")
-        paste(im, tile, 166+141*i, 210-4*i, angle)
+        lift = sin(pi*min(1,max(0,(phase-.08*i)/.22)))**2
+        paste(im, tile, 166+141*i, 210-4*i-33*lift, angle+(-1)**i*7*lift)
     d.text((86, 350), "Offline, together.", ink, font(81, True), anchor="lt")
-    d.line([(90, 454), (280, 443), (493, 447), (557, 456)], coral, 9)
+    stroke = [(90, 454), (280, 443), (493, 447), (557, 456)]
+    progress = min(1, max(0, (phase-.46)/.19)) if .40 <= phase < .65 else 1
+    if .32 < phase < .40:
+        progress = (.40-phase)/.08
+    for i, ((x, y), (u, v)) in enumerate(zip(stroke, stroke[1:])):
+        t = min(1, max(0, progress*3-i))
+        if t:
+            d.line([(x, y), (x+(u-x)*t, y+(v-y)*t)], coral, 9)
     d.text((91, 507), "Bluetooth mesh messenger", blue, font(40), anchor="lt")
     card = Image.new("RGBA", (779, 498))
     t = ImageDraw.Draw(card)
@@ -66,8 +74,8 @@ def cover():
     tape(im, 1458, 114, -24)
     for x, y, r, c in [(65, 74, 27, blue), (697, 320, 28, yellow), (663, 362, 13, ink),
                        (1521, 595, 30, coral), (736, 558, 32, blue)]:
-        sparkle(d, x, y, r, c)
-    im.save(out/"cover.jpg", quality=94, subsampling=0, optimize=True)
+        sparkle(d, x, y, r*(.76+.24*cos(4*pi*phase+x)), c)
+    return im
 
 
 def screens():
@@ -121,6 +129,6 @@ def relay():
 
 
 if __name__ == "__main__":
-    cover()
+    cover().save(out/"cover.jpg", quality=94, subsampling=0, optimize=True)
     screens()
     relay()
